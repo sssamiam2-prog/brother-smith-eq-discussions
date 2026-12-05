@@ -46,13 +46,20 @@
   }
 
   function card(lesson, { active = false, badge = "" } = {}) {
+    const talkLabel = `${lesson.talk} — ${lesson.speaker}`.replace(/"/g, "&quot;");
     return (
-      `<a class="hub-card${active ? " active" : ""}" href="${lesson.path}">` +
+      `<div class="hub-card${active ? " active" : ""}">` +
+      `<a class="hub-card-main" href="${lesson.path}">` +
       `<p class="meta">${formatLong(lesson.date)} · ${lesson.teacher}</p>` +
       `<h3>${lesson.topic}</h3>` +
       `<p>${lesson.talk} — ${lesson.speaker}</p>` +
       (badge ? `<span class="badge">${badge}</span>` : "") +
-      `</a>`
+      `</a>` +
+      `<div class="hub-card-actions">` +
+      `<a class="hub-card-link" href="${lesson.path}">Open discussion</a>` +
+      `<button type="button" class="hub-card-link textbtn" data-talk-url="${lesson.talkUrl}" data-talk-title="${talkLabel}">Read the talk</button>` +
+      `</div>` +
+      `</div>`
     );
   }
 
@@ -72,12 +79,36 @@
           `<a class="cta" href="${active.path}">${
             isLive ? "Open today’s follow-along →" : "Open next lesson →"
           }</a>` +
+          `<button type="button" class="cta secondary" id="featured-read-talk">Read the talk</button>` +
           `<a class="cta secondary" href="qr-card.html">QR / share card</a>` +
           `</div>` +
           card(active, {
             active: true,
             badge: isLive ? "Follow along now" : "Up next",
           });
+        const featuredRead = document.getElementById("featured-read-talk");
+        if (featuredRead) {
+          featuredRead.addEventListener("click", () => {
+            if (typeof window.openTalk === "function") {
+              window.openTalk(
+                active.talkUrl,
+                `${active.talk} — ${active.speaker}`
+              );
+            }
+          });
+        }
+        featuredEl.querySelectorAll("[data-talk-url]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (typeof window.openTalk === "function") {
+              window.openTalk(
+                btn.getAttribute("data-talk-url"),
+                btn.getAttribute("data-talk-title")
+              );
+            }
+          });
+        });
       }
 
       if (listEl) {
@@ -89,6 +120,15 @@
             })
           )
           .join("");
+        listEl.querySelectorAll("[data-talk-url]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (typeof window.openTalk === "function") {
+              window.openTalk(btn.getAttribute("data-talk-url"), btn.getAttribute("data-talk-title"));
+            }
+          });
+        });
       }
 
       // Auto-open live lesson when arriving via the single QR URL with ?go=1 or hash #go

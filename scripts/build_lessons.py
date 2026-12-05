@@ -46,6 +46,7 @@ SHELL = """<!doctype html>
 <script>
 window.EQ_LESSON = {payload};
 </script>
+<script src="../../assets/eq-talk-reader.js"></script>
 <script src="../../assets/eq-lesson.js"></script>
 <script>
 if ("serviceWorker" in navigator) {{
@@ -61,7 +62,14 @@ def disclaimer(speaker_possessive: str, talk_url: str) -> str:
     return (
         f'<p class="source">Prepared for an Elders Quorum discussion. '
         f"This is an independent study aid; the questions and summaries are not quotations from the talk.<br>"
-        f'<a href="{talk_url}" target="_blank" rel="noopener">Return to {speaker_possessive} full message ↗</a></p>'
+        f'<button class="textbtn" onclick="openTalk()">Return to {speaker_possessive} full message</button></p>'
+    )
+
+
+def talk_link(talk_url: str, label: str) -> str:
+    return (
+        f'<a href="{talk_url}" onclick="event.preventDefault();openTalk(this.href);return false;">'
+        f"{label}</a>"
     )
 
 
@@ -69,7 +77,7 @@ def tools(talk_url: str) -> str:
     return (
         '<div class="tools">'
         '<button class="textbtn" onclick="showShare()">Show QR code</button>'
-        f'<a href="{talk_url}" target="_blank" rel="noopener">Read the talk ↗</a>'
+        '<button class="textbtn" onclick="openTalk()">Read the talk</button>'
         "</div>"
     )
 
@@ -90,7 +98,7 @@ LESSONS = [
                 "body": (
                     '<p class="lead">One step closer to the Savior.<br>One opportunity to help someone else.</p>'
                     '<div class="pills"><span class="pill">Reflect</span><span class="pill">Discuss</span><span class="pill">Act</span></div>'
-                    f'<p class="source">Based on President Dallin H. Oaks’s <a href="{u}" target="_blank" rel="noopener">“The Gospel of Jesus Christ Is for All”</a><br>October 2026 general conference</p>'
+                    f'<p class="source">Based on President Dallin H. Oaks’s {talk_link(u, "“The Gospel of Jesus Christ Is for All”")}<br>October 2026 general conference</p>'
                     + tools(u)
                 ),
             },
@@ -141,7 +149,7 @@ LESSONS = [
                 "label": "06 · His invitation is for all · 14–18 minutes",
                 "title": "Help someone<br>feel remembered.",
                 "body": (
-                    '<p class="lead">Read <a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/26?lang=eng&id=p33#p33" target="_blank" rel="noopener">2 Nephi 26:33 ↗</a></p>'
+                    '<p class="lead">Read <a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/26?lang=eng&id=p33#p33" onclick="event.preventDefault();openTalk(this.href,\'2 Nephi 26:33\');return false;">2 Nephi 26:33</a></p>'
                     '<p class="question">What does Christ’s invitation to everyone teach us about how we should treat people?</p>'
                     '<p class="secondary">What could we do this week to help someone feel remembered and included?</p>'
                     '<div class="pills"><span class="pill">Listen</span><span class="pill">Sit beside someone</span><span class="pill">Offer help</span><span class="pill">Reach out</span></div>'
@@ -174,7 +182,7 @@ LESSONS = [
                 "body": (
                     '<p class="lead">A simple, encouraging way to be more like the Savior—one person at a time.</p>'
                     '<div class="pills"><span class="pill">See</span><span class="pill">Help</span><span class="pill">Invite</span></div>'
-                    f'<p class="source">Based on Elder Paul H. Sinclair’s <a href="{u}" target="_blank" rel="noopener">“Quick to Help, Slow to Judge”</a><br>October 2026 general conference</p>'
+                    f'<p class="source">Based on Elder Paul H. Sinclair’s {talk_link(u, "“Quick to Help, Slow to Judge”")}<br>October 2026 general conference</p>'
                     + tools(u)
                 ),
             },
@@ -249,7 +257,7 @@ LESSONS = [
                 "title": "Come as you are.<br>Be perfected in Him.",
                 "body": (
                     '<p class="lead">We do not need to perfect ourselves to come to Christ. We come to Christ to be perfected.</p>'
-                    f'<p class="source">Based on Elder Edward Dube’s <a href="{u}" target="_blank" rel="noopener">“Come unto Christ”</a><br>October 2026 general conference</p>'
+                    f'<p class="source">Based on Elder Edward Dube’s {talk_link(u, "“Come unto Christ”")}<br>October 2026 general conference</p>'
                     + tools(u)
                 ),
             },
@@ -321,7 +329,7 @@ LESSONS = [
                 "title": "God is shaping us<br>into something more.",
                 "body": (
                     '<p class="lead">Experience is valuable—and the only way to get it is to go through it.</p>'
-                    f'<p class="source">Based on Sister Tamara W. Runia’s <a href="{u}" target="_blank" rel="noopener">“The Sculpting of Our Souls”</a><br>October 2026 general conference</p>'
+                    f'<p class="source">Based on Sister Tamara W. Runia’s {talk_link(u, "“The Sculpting of Our Souls”")}<br>October 2026 general conference</p>'
                     + tools(u)
                 ),
             },
@@ -394,7 +402,7 @@ LESSONS = [
                 "title": "A higher and<br>holier fast.",
                 "body": (
                     '<p class="lead">Fasting with joy, prayer, and generosity brings sweeter communion with the Lord.</p>'
-                    f'<p class="source">Based on Elder Ulisses Soares’s <a href="{u}" target="_blank" rel="noopener">“A Higher and Holier Fast”</a><br>October 2026 general conference</p>'
+                    f'<p class="source">Based on Elder Ulisses Soares’s {talk_link(u, "“A Higher and Holier Fast”")}<br>October 2026 general conference</p>'
                     + tools(u)
                 ),
             },
@@ -465,7 +473,7 @@ LESSONS = [
                 "title": "Living prophets<br>on the earth.",
                 "body": (
                     '<p class="lead">What a blessing—and a responsibility—to hear the Lord’s servants in our day.</p>'
-                    f'<p class="source">Based on Elder Vaiangina Sikahema’s <a href="{u}" target="_blank" rel="noopener">“Prophets, Seers, and Revelators”</a><br>October 2026 general conference</p>'
+                    f'<p class="source">Based on Elder Vaiangina Sikahema’s {talk_link(u, "“Prophets, Seers, and Revelators”")}<br>October 2026 general conference</p>'
                     + tools(u)
                 ),
             },

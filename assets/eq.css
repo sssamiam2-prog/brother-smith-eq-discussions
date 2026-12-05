@@ -188,10 +188,9 @@ dialog button {
 .hub-hero h1 { margin-bottom: 18px; }
 .hub-card {
   display: block;
-  text-decoration: none;
   border: 1px solid #173c3428;
   border-radius: 14px;
-  padding: 22px 22px 20px;
+  padding: 22px 22px 16px;
   background: #fffdf8;
   margin: 0 0 14px;
   transition: border-color .15s, transform .15s;
@@ -200,6 +199,28 @@ dialog button {
 .hub-card.active {
   border-color: var(--gold);
   box-shadow: 0 0 0 1px var(--gold);
+}
+.hub-card-main { display: block; text-decoration: none; color: inherit; }
+.hub-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #173c3418;
+}
+.hub-card-link {
+  font-size: .85rem;
+  color: var(--green);
+  text-underline-offset: 4px;
+}
+button.hub-card-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  font: inherit;
 }
 .hub-card .meta {
   font-size: .72rem;
@@ -244,6 +265,10 @@ dialog button {
   background: transparent;
   color: var(--green);
   border: 1px solid #173c3435;
+}
+button.cta {
+  font: inherit;
+  cursor: pointer;
 }
 .section-label {
   font-size: .76rem;

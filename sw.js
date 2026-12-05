@@ -1,4 +1,4 @@
-const CACHE = "eq-discussions-v2";
+const CACHE = "eq-discussions-v3";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -9,6 +9,7 @@ const PRECACHE = [
   "./assets/eq-hub.js",
   "./assets/eq-lesson.js",
   "./assets/eq-install.js",
+  "./assets/eq-talk-reader.js",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
 ];

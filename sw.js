@@ -1,4 +1,4 @@
-const CACHE = "eq-discussions-v1";
+const CACHE = "eq-discussions-v2";
 const PRECACHE = [
   "./",
   "./index.html",

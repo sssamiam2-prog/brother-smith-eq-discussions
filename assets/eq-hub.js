@@ -34,14 +34,14 @@
   }
 
   function pickActive(lessons, today) {
+    // Sunday = that day's lesson. Saturday before = tomorrow's lesson.
+    // Monday after (and later) = next upcoming lesson moves to the top.
     const byDate = Object.fromEntries(lessons.map((l) => [l.date, l]));
     if (byDate[today]) return byDate[today];
     const tomorrow = addDays(today, 1);
-    if (byDate[tomorrow]) return byDate[tomorrow]; // Saturday before
-    const yesterday = addDays(today, -1);
-    if (byDate[yesterday]) return byDate[yesterday]; // Monday after
+    if (byDate[tomorrow]) return byDate[tomorrow];
     return (
-      lessons.find((l) => l.date >= today) || lessons[lessons.length - 1] || null
+      lessons.find((l) => l.date > today) || lessons[lessons.length - 1] || null
     );
   }
 
@@ -61,11 +61,10 @@
     .then((lessons) => {
       const today = ymdInTz(new Date());
       const active = pickActive(lessons, today);
+      // Live only Sat–Sun of the lesson weekend; Monday flips to the next lesson.
       const isLive =
         active &&
-        (active.date === today ||
-          active.date === addDays(today, 1) ||
-          active.date === addDays(today, -1));
+        (active.date === today || active.date === addDays(today, 1));
 
       if (featuredEl && active) {
         featuredEl.innerHTML =

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "drawing-near-to-christ",
+    "date": "2026-11-01",
+    "topic": "Drawing Near To Christ",
+    "talk": "The Gospel of Jesus Christ Is for All",
+    "speaker": "President Dallin H. Oaks",
+    "teacher": "Sam Smith",
+    "talkUrl": "https://www.churchofjesuschrist.org/study/general-conference/2026/10/49oaks?lang=eng",
+    "path": "lessons/drawing-near-to-christ/"
+  },
+  {
+    "id": "quick-to-help-slow-to-judge",
+    "date": "2026-12-06",
+    "topic": "Quick to Help, Slow to Judge",
+    "talk": "Quick to Help, Slow to Judge",
+    "speaker": "Elder Paul H. Sinclair",
+    "teacher": "Sam Smith",
+    "talkUrl": "https://www.churchofjesuschrist.org/study/general-conference/2026/10/56sinclair?lang=eng",
+    "path": "lessons/quick-to-help-slow-to-judge/"
+  },
+  {
+    "id": "come-unto-christ",
+    "date": "2027-01-10",
+    "topic": "Character of Christ",
+    "talk": "Come unto Christ",
+    "speaker": "Elder Edward Dube",
+    "teacher": "Sam Smith",
+    "talkUrl": "https://www.churchofjesuschrist.org/study/general-conference/2026/10/45dube?lang=eng",
+    "path": "lessons/come-unto-christ/"
+  },
+  {
+    "id": "sculpting-of-our-souls",
+    "date": "2027-02-07",
+    "topic": "The Sculpting of Our Souls",
+    "talk": "The Sculpting of Our Souls",
+    "speaker": "Sister Tamara W. Runia",
+    "teacher": "Sam Smith",
+    "talkUrl": "https://www.churchofjesuschrist.org/study/general-conference/2026/10/13runia?lang=eng",
+    "path": "lessons/sculpting-of-our-souls/"
+  },
+  {
+    "id": "higher-and-holier-fast",
+    "date": "2027-02-28",
+    "topic": "Fasting",
+    "talk": "A Higher and Holier Fast",
+    "speaker": "Elder Ulisses Soares",
+    "teacher": "Sam Smith",
+    "talkUrl": "https://www.churchofjesuschrist.org/study/general-conference/2026/10/17soares?lang=eng",
+    "path": "lessons/higher-and-holier-fast/"
+  },
+  {
+    "id": "prophets-seers-revelators",
+    "date": "2027-04-11",
+    "topic": "General Conference Geek Out",
+    "talk": "Prophets, Seers, and Revelators",
+    "speaker": "Elder Vaiangina Sikahema",
+    "teacher": "Sam Smith",
+    "talkUrl": "https://www.churchofjesuschrist.org/study/general-conference/2026/10/15sikahema?lang=eng",
+    "path": "lessons/prophets-seers-revelators/"
+  }
+]

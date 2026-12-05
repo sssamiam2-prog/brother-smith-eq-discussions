@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c34">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="EQ Discussions">
+  <title>Follow along · QR card</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f7f5ed;
+      color: #173c34;
+      font-family: system-ui, sans-serif;
+      padding: 36px 20px;
+    }
+    main {
+      max-width: 580px;
+      margin: auto;
+      text-align: center;
+      border: 1px solid #173c3430;
+      padding: 40px 25px;
+      background: white;
+      border-radius: 12px;
+    }
+    .eyebrow {
+      font-size: .75rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+    h1 {
+      font: 400 clamp(2.2rem, 6vw, 3.2rem) / 1.08 Georgia, serif;
+      letter-spacing: -.04em;
+      margin: 0 0 16px;
+    }
+    img {
+      display: block;
+      width: 260px;
+      max-width: 100%;
+      margin: 24px auto;
+    }
+    p { line-height: 1.6; }
+    a {
+      color: inherit;
+      overflow-wrap: anywhere;
+      text-underline-offset: 4px;
+    }
+    .url { font-size: .85rem; }
+    button {
+      font: inherit;
+      padding: 13px 20px;
+      background: #173c34;
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .actions {
+      max-width: 580px;
+      margin: 25px auto;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    #install-host { max-width: 580px; margin: 0 auto 8px; text-align: left; }
+    @media print {
+      body { background: white; padding: 0; }
+      main { margin: 1cm auto; break-inside: avoid; }
+      .actions, #install-host { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Elders Quorum · Follow along</p>
+    <h1>Brother Smith’s<br>EQ Discussions</h1>
+    <p>Scan with your phone’s camera<br>to open today’s discussion.</p>
+    <img id="qr" src="assets/qr.png" alt="Scan to open Brother Smith's Elders Quorum Discussions">
+    <p class="url"><a id="url" href="./?go=1">Loading URL…</a></p>
+    <p>No sign-in needed.<br>One QR for every lesson we prepare.</p>
+  </main>
+  <div id="install-host"></div>
+  <div class="actions">
+    <button onclick="window.print()">Print QR card</button>
+    <a href="./">Open hub →</a>
+    <a id="download" href="assets/qr.png" download="Brother-Smith-EQ-QR.png">Download QR</a>
+  </div>
+  <script>
+    const base = location.href.replace(/qr-card\.html.*$/, "");
+    const live = base + "?go=1";
+    document.getElementById("url").href = live;
+    document.getElementById("url").textContent = base.replace(/^https?:\/\//, "").replace(/\/$/, "") || live;
+  </script>
+  <script src="assets/eq-install.js"></script>
+</body>
+</html>
